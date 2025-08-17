@@ -42,25 +42,39 @@ func CheckArg() {
 }
 
 func GenPassword(pass *string) {
-	CheckArg()
 	r, _ := strconv.Atoi(os.Args[1]) //convert at number
+	var befor_lettars_value int
+	var befor_symbol_value int
+	var befor_num_value int
 	for i := 0; i < r; i++ {
 		res_arr := RandInt(1, 4)
 		if res_arr == 1 {
 			res := RandInt(0, len(arr_lettars)-1)
+			if res == befor_lettars_value {
+				res = RandInt(0, len(arr_lettars)-1)
+			}
+			befor_lettars_value = res
 			*pass += arr_lettars[res]
 		} else if res_arr == 2 {
 			res := RandInt(0, len(arr_symbol)-1)
+			if res == befor_symbol_value {
+				res = RandInt(0, len(arr_symbol)-1)
+			}
+			befor_symbol_value = res
 			*pass += arr_symbol[res]
 		} else {
 			res := RandInt(0, len(arr_num)-1)
+			if res == befor_num_value {
+				res = RandInt(0, len(arr_num)-1)
+			}
+			befor_num_value = res
 			*pass += arr_num[res]
 		}
 	}
 }
 
 func main() {
-
+	CheckArg()
 	go GenPassword(&passwd1)
 	go GenPassword(&passwd2)
 	go GenPassword(&passwd3)
