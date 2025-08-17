@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"math/rand"
 	"os"
+	"slices"
 	"strconv"
-	"time"
 	"unicode"
 )
 
@@ -59,13 +59,42 @@ func GenPassword(pass *string) {
 	}
 }
 
-func main() {
+func delete_at_index(slice []string, index int) []string {
+	return append(slice[:index], slice[index+1:]...)
+}
 
-	go GenPassword(&passwd1)
+func Shuffle(arr []string) {
+	var his_arr []string = arr
+	var my_arr []string
+	for i := 0; i < len(his_arr); i++ {
+		res_arr := RandInt(1, len(his_arr))
+		my_arr = append(my_arr, arr[res_arr])
+		delete_at_index(his_arr, res_arr)
+	}
+	fmt.Println(my_arr)
+}
+
+/*func CheckValue(arr []string, str string) bool {
+	for _, i := range arr {
+		if i == str {
+			return true
+		}
+	}
+}*/
+
+func main() {
+	var ar []string
+	str := ar[:0]
+	str = append(append(append(ar, arr_symbol[:]...), arr_num[:]...), arr_lettars[:]...)
+	fmt.Println(str)
+	found := slices.Contains(str, "Z")
+	fmt.Println(found)
+	Shuffle(str)
+	/*go GenPassword(&passwd1)
 	go GenPassword(&passwd2)
 	go GenPassword(&passwd3)
 	time.Sleep(time.Second)
 	fmt.Println(passwd1)
 	fmt.Println(passwd2)
-	fmt.Println(passwd3)
+	fmt.Println(passwd3)*/
 }
